@@ -4,6 +4,7 @@ import { ACTS, NODES, EDGES, BY_ID, ENDINGS, SECRET, EDGE_LABELS } from './data.
 import { WEAPONS, LOWE_TIP } from './weapons.js';
 import { WEAPON_CLASSES, weaponClass, weaponIcon } from './icons.js';
 import { OPTIONALS } from './optionals.js';
+import { FIXERS, SIDE_GROUPS, GIG_LIST, JOB_LIST } from './jobs.js';
 import { OUTCOME_KINDS } from './outcomes.js';
 
 // ───────────────────────── weapons index ─────────────────────────
@@ -123,15 +124,16 @@ function loadState() {
       pathOnly: !!raw.pathOnly,
       got: new Set(raw.got || []),
       opt: new Set(raw.opt || []),
+      jobs: new Set(raw.jobs || []),
     };
   } catch {
-    return { done: new Set(), picks: {}, manual: {}, spoilers: false, pathOnly: false, got: new Set(), opt: new Set() };
+    return { done: new Set(), picks: {}, manual: {}, spoilers: false, pathOnly: false, got: new Set(), opt: new Set(), jobs: new Set() };
   }
 }
 const state = loadState();
 function save() {
   try {
-    localStorage.setItem(STORE_KEY, JSON.stringify({ ...state, done: [...state.done], got: [...state.got], opt: [...state.opt] }));
+    localStorage.setItem(STORE_KEY, JSON.stringify({ ...state, done: [...state.done], got: [...state.got], opt: [...state.opt], jobs: [...state.jobs] }));
   } catch { /* storage unavailable: progress lives for this tab only */ }
 }
 
@@ -180,6 +182,7 @@ function commit() {
   renderDecisions();
   renderList();
   renderWeapons();
+  renderJobs();
   renderMeter();
   renderMinimap();
 }
@@ -1066,6 +1069,90 @@ weaponsEl.addEventListener('input', (ev) => {
   inp.setSelectionRange(pos, pos);
 });
 
+// ───────────────────────── gigs & side jobs view ─────────────────────────
+const jobsEl = document.getElementById('view-jobs');
+let jFilter = 'all';
+let jQuery = '';
+const JOB_FLAGS = { c: ['Choice', 'jtag-choice'], m: ['Missable', 'jtag-miss'], s: ['Secret', 'jtag-secret'], pl: ['Phantom Liberty', 'jtag-pl'], rogue: ['From Rogue', 'jtag-rogue'] };
+function jobMatches(j, kind) {
+  if (jFilter === 'gigs' && kind !== 'gig') return false;
+  if (jFilter === 'side' && kind !== 'side') return false;
+  if (['c', 'm', 's', 'pl'].includes(jFilter) && !j.flags.has(jFilter)) return false;
+  if (jFilter === 'todo' && state.jobs.has(j.id)) return false;
+  if (jQuery && !Object.values(j).filter((v) => typeof v === 'string').join(' ').toLowerCase().includes(jQuery)) return false;
+  return true;
+}
+function jobRow(j, { tier, where, text, tip }) {
+  const done = state.jobs.has(j.id);
+  const tags = [...j.flags].filter((f) => JOB_FLAGS[f] && !(f === 'pl' && j.fixer === 'dogtown')).map((f) => `<span class="jtag ${JOB_FLAGS[f][1]}">${JOB_FLAGS[f][0]}</span>`).join('');
+  return `<li class="jrow${done ? ' done' : ''}">
+    <label class="jcheck" title="Mark as done"><input type="checkbox" data-job="${esc(j.id)}" ${done ? 'checked' : ''} aria-label="${esc(j.title)} done" /></label>
+    <div class="jmain">
+      <div class="jtitle">${tier ? `<span class="jtier" title="Tier ${tier}">T${tier}</span>` : ''}<strong>${esc(j.title)}</strong>${tags}</div>
+      <div class="jwhere">${esc(where)}</div>
+      <p>${esc(text)}</p>
+      ${tip ? `<p class="jtip">${esc(tip)}</p>` : ''}
+    </div>
+  </li>`;
+}
+function renderJobs() {
+  const gigTotal = GIG_LIST.length;
+  const gigDone = GIG_LIST.filter((g) => state.jobs.has(g.id)).length;
+  const jobDone = JOB_LIST.filter((g) => state.jobs.has(g.id)).length;
+  const sections = [];
+  for (const f of FIXERS) {
+    const gigs = GIG_LIST.filter((g) => g.fixer === f.id);
+    const shown = gigs.filter((g) => jobMatches(g, 'gig'));
+    if (!shown.length) continue;
+    const n = gigs.filter((g) => state.jobs.has(g.id)).length;
+    sections.push(`<section class="jgroup${f.dlc ? ' jgroup-pl' : ''}">
+      <header><h2>${esc(f.district)}</h2><span class="jfixer">${esc(f.fixer)}</span><span class="jcount">${n}/${gigs.length}</span></header>
+      <ul>${shown.map((g) => jobRow(g, { tier: g.tier, where: g.sub, text: g.task, tip: g.tip })).join('')}</ul>
+      ${f.reward ? `<p class="jreward${n === gigs.length ? ' ready' : ''}"><strong>${esc(f.reward.title)}</strong> ${esc(f.reward.note)}</p>` : ''}
+    </section>`);
+  }
+  for (const g of SIDE_GROUPS) {
+    const shown = JOB_LIST.filter((j) => j.group === g.title && jobMatches(j, 'side'));
+    if (!shown.length) continue;
+    const all = JOB_LIST.filter((j) => j.group === g.title);
+    sections.push(`<section class="jgroup jgroup-side${g.dlc ? ' jgroup-pl' : ''}">
+      <header><h2>${esc(g.title)}</h2><span class="jfixer">Side and minor jobs</span><span class="jcount">${all.filter((j) => state.jobs.has(j.id)).length}/${all.length}</span></header>
+      <ul>${shown.map((j) => jobRow(j, { where: [j.giver, j.where].filter(Boolean).join(' · '), text: j.note })).join('')}</ul>
+    </section>`);
+  }
+  const filters = [['all', 'All'], ['gigs', 'Gigs'], ['side', 'Side jobs'], ['c', 'Has a choice'], ['m', 'Missable'], ['s', 'Secret'], ['pl', 'Phantom Liberty'], ['todo', 'Not done']];
+  jobsEl.innerHTML = `<div class="page">
+    <div class="page-head"><h1>Gigs &amp; side jobs</h1>
+      <p>Every fixer gig by district, plus the side and minor jobs that aren't on the flowchart. You have done <strong>${gigDone} of ${gigTotal}</strong> gigs and <strong>${jobDone} of ${JOB_LIST.length}</strong> other jobs. Fixers send the next tier once you finish the current one, and finishing a whole district earns a reward.</p>
+    </div>
+    <div class="wbar">
+      <input type="search" id="jsearch" placeholder="Search gigs, jobs, fixers or districts" value="${esc(jQuery)}" autocomplete="off" />
+      <div class="chips">${filters.map(([k, l]) => `<button class="chip ${jFilter === k ? 'on' : ''}" data-jfilter="${k}" style="--c:var(--pink)" aria-pressed="${jFilter === k}">${l}</button>`).join('')}</div>
+    </div>
+    <div class="jgrid">${sections.join('') || '<p class="empty">No jobs match.</p>'}</div>
+  </div>`;
+}
+jobsEl.addEventListener('click', (ev) => {
+  const f = ev.target.closest('[data-jfilter]');
+  if (f) { jFilter = f.dataset.jfilter; renderJobs(); }
+});
+jobsEl.addEventListener('change', (ev) => {
+  const id = ev.target.dataset.job;
+  if (id === undefined) return;
+  if (ev.target.checked) state.jobs.add(id); else state.jobs.delete(id);
+  save();
+  renderJobs();
+});
+jobsEl.addEventListener('input', (ev) => {
+  if (ev.target.id !== 'jsearch') return;
+  jQuery = ev.target.value.trim().toLowerCase();
+  const pos = ev.target.selectionStart;
+  renderJobs();
+  const inp = document.getElementById('jsearch');
+  inp.focus();
+  inp.setSelectionRange(pos, pos);
+});
+
 // ───────────────────────── meter, tabs, keys ─────────────────────────
 function renderMeter() {
   const total = quests.length;
@@ -1079,6 +1166,7 @@ function showView(name) {
     const on = t.dataset.view === name;
     t.classList.toggle('active', on);
     t.setAttribute('aria-selected', on);
+    if (on && t.scrollIntoView) t.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   });
   document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === `view-${name}`));
   if (location.hash !== `#${name}`) history.replaceState(null, '', `#${name}`);
@@ -1099,6 +1187,7 @@ document.getElementById('reset').addEventListener('click', () => {
   state.manual = {};
   state.got.clear();
   state.opt.clear();
+  state.jobs.clear();
   commit();
 });
 
@@ -1107,8 +1196,9 @@ window.addEventListener('resize', () => applyView());
 // ───────────────────────── boot ─────────────────────────
 buildMap();
 commit();
-const initial = location.hash.slice(1) === 'iconics' ? 'weapons' : location.hash.slice(1);
-const VIEWS = ['map', 'decisions', 'endings', 'weapons', 'list', 'guide'];
+const ALIASES = { iconics: 'weapons', gigs: 'jobs' };
+const initial = ALIASES[location.hash.slice(1)] || location.hash.slice(1);
+const VIEWS = ['map', 'decisions', 'endings', 'weapons', 'jobs', 'list', 'guide'];
 showView(VIEWS.includes(initial) ? initial : 'map');
 window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (VIEWS.includes(h)) showView(h); });
 requestAnimationFrame(() => fit());

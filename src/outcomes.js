@@ -210,6 +210,35 @@ export const OUTCOMES = {
     R('Kerry stays a friend. No romance.'),
   ],
 
+  // ── Aldecaldos
+  fo_check: [
+    C('Jake\'s body accepts the kidney and he recovers. Bob thanks you.'),
+  ],
+  fo_blind: [
+    C('Jake\'s body rejects the implant and he dies. Bob doesn\'t blame you.'),
+  ],
+
+  // ── Killing in the Name
+  kn_keep: [
+    C('The Fortune Teller keeps confusing the net, and Johnny is delighted.'),
+  ],
+  kn_off: [
+    C('The machine and its site shut down. Johnny is annoyed, and a niche for its creator appears in the North Oak columbarium.'),
+  ],
+  kn_hack: [
+    C('The machine spouts even more nonsense. Johnny approves.'),
+  ],
+
+  // ── Violence
+  vi_affair: [
+    I('A smaller thank-you payment from Lizzy.'),
+    X('The job ends here; there is no second part.'),
+  ],
+  vi_plot: [
+    I('A bigger payment from Lizzy.'),
+    U('If you overheard Liam and grabbed the footage, Lizzy calls back for a second part.'),
+  ],
+
   // ── Delamain
   dl_reset: [
     C('The original Delamain is restored and the divergent personalities are erased.'),

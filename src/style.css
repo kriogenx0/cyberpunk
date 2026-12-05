@@ -376,8 +376,8 @@ main { flex: 1; min-height: 0; position: relative; }
 /* ───── small screens ───── */
 @media (max-width: 760px) {
   .topbar { flex-wrap: wrap; gap: 10px; padding: 10px 16px; }
-  .tabs { order: 3; width: 100%; margin: 0; }
-  .tab { flex: 1; padding: 7px 4px; font-size: 12px; }
+  .tabs { order: 3; width: 100%; margin: 0; overflow-x: auto; scrollbar-width: none; }
+  .tab { flex: 1 0 auto; padding: 7px 8px; font-size: 12px; }
   .meter { min-width: 100px; }
   .map-toolbar { padding: 8px 16px; gap: 8px; }
   .search { flex: 1 1 100%; }
@@ -585,3 +585,37 @@ main { flex: 1; min-height: 0; position: relative; }
 .guide .gchoice ul { margin: 0; padding-left: 18px; }
 .guide .gchoice li { margin-bottom: 4px; color: #ddd0f3; }
 .guide .gchoice li strong { color: var(--text); }
+
+/* ───────── gigs & side jobs ───────── */
+.jgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 16px; align-items: start; }
+.jgroup { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--pink); }
+.jgroup-side { border-top-color: #b48cff; }
+.jgroup-pl { border-top-color: #ffd23e; }
+.jgroup header { display: flex; align-items: baseline; gap: 10px; padding: 12px 16px 10px; border-bottom: 1px solid var(--line); }
+.jgroup h2 { font-family: var(--font-display); font-size: 20px; margin: 0; letter-spacing: 0.04em; }
+.jfixer { color: var(--muted); font-size: 13px; flex: 1; }
+.jcount { font-family: var(--font-mono); font-size: 12px; color: var(--cyan); }
+.jgroup ul { list-style: none; margin: 0; padding: 0; }
+.jrow { display: flex; gap: 10px; padding: 10px 16px; border-bottom: 1px solid rgba(44, 31, 64, 0.6); }
+.jrow:last-child { border-bottom: 0; }
+.jrow.done { opacity: 0.55; }
+.jrow.done strong { text-decoration: line-through; text-decoration-color: var(--cyan); }
+.jcheck input { accent-color: var(--cyan); width: 18px; height: 18px; margin-top: 2px; cursor: pointer; }
+.jmain { flex: 1; min-width: 0; }
+.jtitle { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.jtitle strong { font-family: var(--font-display); font-size: 15.5px; margin-right: 2px; }
+.jtier { font-family: var(--font-mono); font-size: 10.5px; color: var(--bg); background: var(--pink-soft); padding: 0 5px; }
+.jwhere { font-family: var(--font-mono); font-size: 11px; color: var(--dim); margin-top: 2px; }
+.jmain p { margin: 4px 0 0; font-size: 13.5px; color: var(--text); }
+.jmain .jtip { color: var(--muted); font-size: 13px; border-left: 2px solid var(--pink); padding-left: 8px; }
+.jtag { font-family: var(--font-mono); font-size: 10px; padding: 0 5px; border: 1px solid var(--line); color: var(--muted); }
+.jtag-choice { border-color: rgba(255, 46, 151, 0.5); color: var(--pink-soft); }
+.jtag-miss { border-color: rgba(255, 77, 94, 0.6); color: #ff8a95; }
+.jtag-secret { border-color: rgba(180, 140, 255, 0.6); color: #cdb4ff; }
+.jtag-pl { border-color: rgba(255, 210, 62, 0.4); color: #ffd23e; }
+.jtag-rogue { border-color: rgba(46, 242, 255, 0.4); color: var(--cyan); }
+.jreward { margin: 0; padding: 10px 16px; font-size: 13px; color: var(--muted); background: rgba(255, 243, 107, 0.04); border-top: 1px dashed var(--line); }
+.jreward strong { color: var(--yellow); font-family: var(--font-display); margin-right: 4px; }
+.jreward.ready { background: rgba(61, 255, 176, 0.08); }
+.jreward.ready strong { color: var(--ok); }
+@media (max-width: 760px) { .jgrid { grid-template-columns: 1fr; } .jrow { padding: 10px 12px; } }

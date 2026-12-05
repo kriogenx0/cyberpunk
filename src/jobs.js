@@ -1,0 +1,215 @@
+// Every gig and every side or minor job that is not on the flowchart.
+// Written in our own words, checked against the community wiki's quest lists (base game 2.x + Phantom Liberty).
+//
+// Gig fields:     [title, tier, subdistrict, what you do, tip?, flags?]
+// Side job fields: { title, giver, where, note, flags }
+// flags: c = has a choice that changes something, m = missable, s = secret/unmarked, pl = Phantom Liberty, rogue = given by Rogue
+
+export const FIXERS = [
+  {
+    id: 'watson', district: 'Watson', fixer: 'Regina Jones',
+    reward: { title: 'Last Call', note: 'Finish every Watson gig and Regina leaves a cyberware implant in your stash.' },
+    gigs: [
+      ['Hippocratic Oath', 1, 'Northside', 'Get a doctor, Lucy Thackery, out of a Maelstrom clinic.', 'She refuses to leave mid-surgery. Let her finish, then escort her out.'],
+      ['Many Ways to Skin a Cat', 1, 'Northside', 'Steal a delivery van from a courier depot.'],
+      ['Monster Hunt', 1, 'Kabuki', 'Deal with Jotaro Shobo, the owner of the Ho-Oh club.', 'Kill him or knock him out and carry him to the car for the Mox. Doing it before Automatic Love gives you an extra threat to use on Woodman.', 'c'],
+      ['Playing for Keeps', 1, 'Little China', 'Win back an implant someone lost at a Tyger Claws back-room casino.'],
+      ['Rite of Passage', 1, 'Northside', 'Steal a recording of a Maelstrom initiation.', 'Go in loud and Maelstrom ambushes you on the way out.'],
+      ['Dirty Biz', 2, 'Northside', 'Find the raw braindance of a murdered boy.', 'Wake the two BD editors up and one of them will point to the shelf.'],
+      ['Troublesome Neighbors', 2, 'Kabuki', 'Shut down a Tyger Claws pachinko parlor and its boss, Taki Kenmochi.', 'Kill or knock out. Regina reacts either way; the pay is the same.', 'c'],
+      ['Welcome to America, Comrade', 2, 'Kabuki', 'Plant a tracker on a visiting Soviet fixer\'s car at the docks.', 'Stay unseen for the full fee. The drop point afterwards has a Lexington pistol.'],
+      ['Backs Against the Wall', 3, 'Kabuki', 'Recover stolen medicine from a run-down housing block.'],
+      ['Catch a Tyger\'s Toe', 3, 'Northside', 'Upload malware in a Tyger Claws server room.'],
+      ['Woman of La Mancha', 3, 'Kabuki', 'Get an ex-cop, Anna Hamill, to drop her one-woman investigation.', 'Ask around the market first. Talking her into leaving town is the cleanest result.', 'c'],
+      ['Flight of the Cheetah', 4, 'Northside', 'Smuggle a marked Tyger Claws deserter out of a motel.', 'Optional: escape in his car.'],
+      ['Shark in the Water', 4, 'Kabuki', 'Take a clinic back from an Animals boss.', 'Killing or knocking him out changes Regina\'s reaction.', 'c'],
+      ['Last Login', 5, 'Kabuki', 'Find a missing client\'s laptop at his last login.', 'The ripperdoc there lies to you. Believe him, call him out, or kill him: the last two close his clinic for good. Also starts Full Disclosure.', 'c'],
+      ['Small Man, Big Evil', 5, 'Kabuki', 'Take out a man named Jae-Hyun.'],
+      ['Bloodsport', 6, 'Little China', 'Rescue a fighter held under a Tyger Claws dojo.'],
+      ['Scrolls before Swine', 6, 'Northside', 'Grab footage from a Maelstrom warehouse for an NCPD officer.', 'Kill the officer at the end and you lose the payout.'],
+      ['Freedom of the Press', 7, 'Northside', 'Get a journalist out of police custody.'],
+      ['Lousy Kleppers', 7, 'Northside', 'Steal a databank of transport routes.'],
+      ['Concrete Cage Trap', 8, 'Kabuki', 'Get Tiny Mike out of a building Militech is raiding.', 'Needed for Last Call. Do it before Big Pete\'s Got Big Problems for extra dialogue there.'],
+      ['Fixer, Merc, Soldier, Spy', 8, 'Kabuki', 'Steal the Soviet fixer\'s datashard.', 'There\'s an optional skill shard on site.'],
+      ['Occupational Hazard', 8, 'Northside', 'Rescue a worker trapped in a warehouse with a cyberpsycho.', 'The wounded Mox upstairs tells you how to weaken her. Doesn\'t count for Psycho Killer.'],
+      ['The Heisenberg Principle', 8, 'Little China', 'Destroy a glitter lab.'],
+    ],
+  },
+  {
+    id: 'westbrook', district: 'Westbrook', fixer: 'Wakako Okada',
+    reward: { title: 'Professional Widow', note: 'Finish every Westbrook gig and Wakako sends the Byakko katana to your stash.' },
+    gigs: [
+      ['Tyger and Vulture', 1, 'Charter Hill', 'Lift a credchip off a gambler.'],
+      ['We Have Your Wife', 1, 'Japantown', 'Free a kidnapped woman from a Tyger Claws basement.'],
+      ['Greed Never Pays', 2, 'Japantown', 'Get back a stolen lockbreaker device.'],
+      ['Olive Branch', 2, 'Japantown', 'Deliver a car to the Tyger Claws as a peace offering.', 'Check the trunk first. There\'s a man inside, and you can let him go or deliver him.', 'c'],
+      ['Until Death Do Us Part', 2, 'Charter Hill', 'Steal a shard from a guarded penthouse.', 'Bonus pay if no alarms go off.'],
+      ['Getting Warmer...', 3, 'Japantown', 'Rescue Wakako\'s netrunner from a building overrun by Tyger Claws.'],
+      ['Wakako\'s Favorite', 3, 'Japantown', 'Find a veteran netrunner who went quiet in a restaurant basement.', 'Mind the mined stairwell.'],
+      ['A Shrine Defiled', 4, 'North Oak', 'Wiretap a Tyger Claws shrine.'],
+      ['Family Heirloom', 5, 'Charter Hill', 'Recover a bootleg Samurai recording (given by Rogue).', 'Some collectibles for the Breathtaking achievement can only be found here.', 'rogue m'],
+    ],
+  },
+  {
+    id: 'heywood', district: 'Heywood', fixer: 'Padre (Sebastian Ibarra)',
+    reward: { title: 'God Bless This Mess', note: 'Finish every Heywood gig and Padre leaves the Seraph pistol in your stash.' },
+    gigs: [
+      ['Fifth Column', 1, 'The Glen', 'Steal proof of a mayoral advisor\'s embezzlement.', 'Mention Jackie to the owner if you finished Heroes.'],
+      ['Jeopardy', 1, 'Vista del Rey', 'Retrieve a shard carrying a daemon.'],
+      ['Life\'s Work', 1, 'The Glen', 'Get a client\'s custom car back from the Valentinos.', 'Leads to Sex on Wheels. Go loud and someone recognises you later in Stadium Love.'],
+      ['On a Tight Leash', 1, 'Wellsprings', 'Take out a Valentinos enforcer.'],
+      ['Bring Me the Head of Gustavo Orta', 2, 'Vista del Rey', 'Take out a Valentino blamed for putting a girl in a coma.'],
+      ['Old Friends', 2, 'Vista del Rey', 'Take out a solo who came back to town after burning Padre.'],
+      ['Psychofan', 2, 'The Glen', 'Steal Kerry Eurodyne\'s guitar from a superfan.', 'Missable loot in the apartment.', 'm'],
+      ['Eye for an Eye', 3, 'The Glen', 'Deal with a man named Tucker Albach.', 'Take his deal or neutralise him. Padre isn\'t happy with the deal.', 'c'],
+      ['Sr. Ladrillo\'s Private Collection', 3, 'Vista del Rey', 'Steal recordings from the owner of a club.', 'Optional: stay undetected.'],
+      ['The Lord Giveth and Taketh Away', 3, 'Wellsprings', 'Take back a Militech car the Valentinos grabbed.'],
+      ['Going Up or Down?', 4, 'The Glen', 'Get scandium rods from a megabuilding.', 'With enough Technical Ability you can talk the caretaker into handing them over.'],
+      ['Hot Merchandise', 4, 'Wellsprings', 'Shut down a shop selling jailbroken guns (given by Rogue).', 'Browse as a customer first; the back room is where it turns ugly.', 'rogue'],
+    ],
+  },
+  {
+    id: 'santo', district: 'Santo Domingo', fixer: 'El Capitán (Muamar Reyes)',
+    reward: { title: 'Ride Captain Ride', note: 'Finish every Santo Domingo gig and El Capitán leaves a Tactician shotgun in your stash.' },
+    gigs: [
+      ['Error 404', 1, 'Rancho Coronado', 'Take down a 6th Street propaganda server.'],
+      ['Race to the Top', 1, 'Arroyo', 'Steal incriminating documents from a factory.'],
+      ['Serious Side Effects', 1, 'Arroyo', 'Recover a container of dangerous acid.'],
+      ['Breaking News', 2, 'Rancho Coronado', 'Help a reporter tag a van for his story.'],
+      ['Family Matters', 2, 'Rancho Coronado', 'Check on a netrunner who went silent and bring back her data.'],
+      ['Hacking the Hacker', 2, 'Arroyo', 'Infect a 6th Street hideout\'s systems and deal with their techie.'],
+      ['Cuckoo\'s Nest', 3, 'Rancho Coronado', 'Get a woman out of a psych ward.'],
+      ['Severance Package', 3, 'Arroyo', 'Recover a researcher\'s stolen work.'],
+      ['Desperate Measures', 4, 'Arroyo', 'Steal an automated transport for a dying man.', 'Needed for Ride Captain Ride.'],
+      ['For My Son', 4, 'Rancho Coronado', 'Take out the man who runs an Animals club.', 'Get near his office and the whole club turns hostile.'],
+      ['Going-away Party', 4, 'Rancho Coronado', 'Escort a marked man out of his own party to a smuggler.'],
+      ['Nasty Hangover', 4, 'Arroyo', 'Recover a stolen Kang Tao shard (given by Rogue).', 'Kang Tao offers you a credchip. Take it and Johnny lets you know what he thinks.', 'rogue c'],
+      ['The Union Strikes Back', 4, 'Rancho Coronado', 'Deal with the head of a union-busting security firm (given by Rogue).', '', 'rogue'],
+    ],
+  },
+  {
+    id: 'citycenter', district: 'City Center', fixer: 'Dino Dinovic',
+    reward: { title: 'Gas Gas Gas', note: 'Finish every City Center gig and Dino gives you the Quadra Type-66 "BULLITT".' },
+    gigs: [
+      ['A Lack of Empathy', 1, 'Corpo Plaza', 'Upload a virus inside a club run by the Animals.', 'Front door means handing over your weapons; there\'s a side route.'],
+      ['An Inconvenient Killer', 2, 'Downtown', 'Take out a merc at his club.', 'Bonus for doing it without a fight.'],
+      ['Serial Suicide', 2, 'Corpo Plaza', 'Steal CCTV footage that explains a string of "suicides".'],
+      ['Guinea Pigs', 3, 'Downtown', 'Eliminate a Biotechnica scientist in a guarded hotel.'],
+      ['The Frolics of Councilwoman Cole', 3, 'Downtown', 'Steal compromising recordings of a councilwoman.'],
+    ],
+  },
+  {
+    id: 'badlands', district: 'Badlands', fixer: 'Dakota Smith',
+    reward: { title: 'Every Grain of Sand', note: 'Finish every Badlands gig and Dakota gives you the Thorton Mackinaw "Saguaro".' },
+    gigs: [
+      ['Dancing on a Minefield', 1, 'Vasquez Pass', 'Drive an abandoned car out of a minefield.'],
+      ['Flying Drugs', 1, 'Red Peaks', 'Find out why a smuggler\'s drones keep vanishing.'],
+      ['Big Pete\'s Got Big Problems', 2, 'Jackson Plains', 'Get rid of a Wraiths mechanic.', 'You can let him go; he pays you and leaves town.', 'c'],
+      ['No Fixers', 2, 'Rocky Ridge', 'Rescue a techie the Wraiths are holding at the landfill.', 'Get her out cleanly and she adds crafting parts to your pay.'],
+      ['Trevor\'s Last Ride', 2, 'Biotechnica Flats', 'Find a nomad\'s remains and bring them home.'],
+      ['MIA', 3, 'Biotechnica Flats', 'Find a merc who went missing on his way out of the city.'],
+      ['Sparring Partner', 3, 'Red Peaks', 'Pull data from a broken training bot.', 'There\'s a quieter back entrance.'],
+      ['Goodbye, Night City', 4, 'Jackson Plains', 'Rescue a man from a Militech convoy.'],
+      ['Radar Love', 4, 'Rocky Ridge', 'Steal a mobile radar from a Militech outpost in an old motel.'],
+    ],
+  },
+  {
+    id: 'pacifica', district: 'Pacifica', fixer: 'Mr. Hands',
+    reward: null,
+    gigs: [
+      ['Two Wrongs Makes Us Right', 1, 'West Wind Estate', 'Steal a van of medical supplies from the Animals.'],
+    ],
+  },
+  {
+    id: 'dogtown', district: 'Dogtown', fixer: 'Mr. Hands', dlc: true,
+    reward: { title: 'Hi Ho Silver Lining', note: 'Finish every Dogtown gig and Hands invites you over, then hands you one last job, Run This Town.' },
+    gigs: [
+      ['Dogtown Saints', 2, 'Dogtown', 'Get scavengers out of a ripperdoc\'s clinic.', 'Fight Nika, or step aside and let her kill the doctor.', 'c pl'],
+      ['Prototype in the Scraper', 2, 'Dogtown', 'Retrieve a stolen Zetatech implant from the Scraper.', 'The implant is inside a man, Hasan. Have Hands let him go and he later gives you the Ambition pistol (Go Your Own Way). The Sandevistan reward is missable.', 'c m pl'],
+      ['Treating Symptoms', 2, 'Dogtown', 'Stop a netrunner blackmailing a woman by threatening her lungs.', 'Use the Corpo option on Alan Noël and leave Milko alive to get Corpo of the Month.', 'c pl'],
+      ['Waiting for Dodger', 2, 'Coastview', 'Get captured NCPD officers out of a gang leader\'s base.', 'Save both officers and kill Dodger for New Person, Same Old Mistakes.', 'c pl'],
+      ['Spy in the Jungle', 3, 'Dogtown', 'Find a missing Brazilian intelligence officer.', 'Spare Katya for Money for Nothing. Leave the biomonitor at the drop or destroy it for The Show Must Go On. Afterwards a smart pistol is stashed in the diner behind the basketball court.', 'c m pl'],
+      ['Talent Academy', 3, 'Dogtown', 'Pose as a sports scout and steal a recruiter\'s client data.', 'Demanding all the data, rather than taking her offer, changes what happens to one of the kids.', 'c pl'],
+      ['The Man Who Killed Jason Foreman', 3, 'Dogtown', 'Track down the BARGHEST soldier behind a killing.', 'Scan the scene first. Spare Rinder and take his deal for Addicted to Chaos.', 'c pl'],
+      ['Heaviest of Hearts', 4, 'Dogtown', 'Help a father get back at the people who forced his testimony.', 'There\'s a missable item in VIP room 06.', 'c m pl'],
+      ['Roads to Redemption', 4, 'Dogtown', 'Stop an attack on a veterans\' center.', 'Fight Biotechnica to keep Nele out of their hands: more pay and One Way or Another. A smart rifle in the shooting range is missable.', 'c m pl'],
+    ],
+  },
+];
+
+const J = (title, giver, where, note, flags = '') => ({ title, giver, where, note, flags });
+
+export const SIDE_GROUPS = [
+  {
+    title: 'Characters and chains', jobs: [
+      J('Motorbreath → Where Eagles Dare', 'River Ward', 'Arroyo', 'After The Beast in Me and The Hunt, River tips you off about a supercar two cyberpsychos stole from the NCPD impound. You get to keep it.'),
+      J('The Distance', 'Jim Jarry', 'Several districts', 'A few days after The Beast in Me, four new street races appear on the map. Win them for an Autofixer discount.'),
+      J('I Can See Clearly Now → Spray Paint', 'Brendan', 'Japantown', 'Chat to the talking vending machine near Megabuilding H8 and come back over a few days. Leads into Coin Operated Boy.'),
+      J('Machine Gun', 'Skippy', 'Kabuki', 'Once Skippy switches modes he finds out who owned him and asks you to take him back to Regina. Hand him over or keep him.', 'c'),
+      J('Clampdown', 'Wakako Okada', 'Arroyo', 'A legendary merc named King needs help breaking someone out of a prison. Accept for a big multi-part job, or turn it down twice and the offer is gone.', 'c m'),
+      J('The Gig', 'Wakako Okada', 'Japantown', 'Collect your pay and a gift from Wakako for the rescue job at the start of the game.'),
+      J('Freedom', 'El Capitán', 'Coronado Dam', 'After Transmission, Search and Destroy and a few races, El Capitán sends you after corporate intel near the dam.'),
+      J('Over the Edge', 'A braindance', 'Arroyo', 'A tribute to Cyberpunk: Edgerunners. Find the green tag and a braindance by Megabuilding H4 and follow the trail.', 's'),
+      J('Shape of a Pony', 'El Capitán', 'Santo Domingo', 'Buy the Porsche 930 from Autofixer and the seller vanishes. Track the car down yourself.'),
+      J('The Gun → Shoot to Thrill', 'Robert Wilson', 'Little China', 'Pick up the Dying Night pistol from the gun shop under V\'s apartment, then win his shooting contest for a better prize.'),
+      J('Paid in Full', 'Viktor Vektor', 'Little China', 'Pay Viktor back the 21,000 eddies you owe him for your Heist cyberware.'),
+      J('Upgrade U', 'Viktor Vektor', 'Any ripperdoc', 'Only on saves started before update 2.0: a walkthrough of the new cyberware system.'),
+      J('Zen Master: Imagine → Meetings Along the Edge', 'Zen Master', 'The Glen, Japantown, North Oak, Badlands', 'Four short meditation braindances with a monk who keeps moving. Finishing all four adds a line with Misty.'),
+      J('You Tell Me', 'Misty', 'Citywide', 'After Fool on the Hill, find the 12 Minor Arcana cards. They appear as you reach milestones with your love interests.', 's'),
+      J('I Really Want to Stay at Your House', 'Your partner', 'Your apartment', 'After a romance, your partner asks to meet at one of your apartments. Repeatable every couple of days.'),
+    ],
+  },
+  {
+    title: 'Around Night City', jobs: [
+      J('The Gift', 'T-Bug', 'Kabuki', 'Pick up a free Ping quickhack from the netrunner shop. Starts near the end of The Rescue.'),
+      J('Burning Desire → Night Moves', 'Jesse Johnson', 'Little China', 'A man\'s implant is malfunctioning. Drive him to Cassius Ryder\'s clinic before it\'s too late, or leave him.', 'c'),
+      J('Sacrum Profanum', 'A monk', 'Northside docks', 'Rescue a monk\'s brother from Maelstrom. Do it without killing anyone and he\'s grateful instead of furious. Time-limited.', 'c'),
+      J('Big in Japan', 'Dennis Cranmer', 'The Afterlife', 'After meeting Takemura, a man at the Afterlife hires you directly for a job in Kabuki.'),
+      J('Full Disclosure', 'Sandra Dorsett', 'Little China', 'Sandra wants her databank back from the Last Login building. Don\'t decrypt it if you want the full fee.', 'c'),
+      J('Welcome to Paradise', 'Aera', 'Kabuki', 'Find out what happened to a woman\'s hacker sister. At the end, hand over the evidence or keep it from her for her safety.', 'c'),
+      J('The Prophet\'s Song', 'Garry the Prophet', 'Kabuki', 'Listen to Garry\'s rants outside Misty\'s shop. The last one gets him in trouble with some nomads.', 'c'),
+      J('Career Opportunities', 'Macroware', 'Little China', 'Beat the high score in the Trauma Drama arcade game and apply for the "internship". Rewards a Trauma Team outfit and a mini AV.', 's'),
+      J('Send in the Clowns', 'Ozob Bozo', 'Japantown', 'After Transmission, a very loud man needs a ride and some help.'),
+      J('Sweet Dreams', 'Stefan', 'Japantown', 'A dealer outside the Cherry Blossom Market sells an "insane" braindance. Expect a setup.', 's'),
+      J('Bullets', 'Zane Jagger', 'Downtown', 'Shop at Jinguji once, come back later, and a cyberpsycho bursts in.'),
+      J('Only Pain', 'NCPD officers', 'Vista del Rey', 'Three cops are beating a man in an alley. It isn\'t what it looks like.', 'c'),
+      J('Raymond Chandler Evening', 'Pepe Najarro', 'The Glen', 'Two Valentinos are harassing a drunk corpo at El Coyote Cojo. Step in; it fails if you wait too long.', 'c'),
+      J('A Day in the Life', 'Darrell Zhou', 'Arroyo', 'A drink-stand owner has trouble with two kids messing with his bike.'),
+      J('Ezekiel Saw the Wheel', 'Diner owner', 'Arroyo', 'Gangers rob the BuryGer while you\'re ordering. Pay them, fight them or scare them off.', 'c'),
+      J('Stadium Love', '6th Street', 'Rancho Coronado', 'Beat Captain Sherman\'s rooftop challenges for a car.'),
+      J('Love Rollercoaster', 'Jean Rochelin', 'Coastview', 'Help some locals get an old rollercoaster running. Gone once you finish Double Life.', 'm'),
+      J('The Highwayman', 'Unmarked', 'Rancho Coronado', 'A ghost-horse decal by a garage behind Gun-O-Rama starts a hidden story. The reward is the ARCH Nazaré "Itsumade" bike.', 's'),
+      J('Murk Man Returns Again Once More Forever', 'Unmarked', 'Badlands', 'After Ghost Town, go back into the old Raffen Shiv mine tunnels for a strange sight and a car.', 's'),
+      J('Dressed to Kill', 'Unmarked', 'Rocky Ridge', 'Find the aftermath of a massacre at the desert film set.', 's'),
+      J('I\'m in Love with My Car', 'Johnny Silverhand', 'Northside', 'After Playing for Time, a weaponised Quadra Type-66 "Hoon" sits in a warehouse. The keys are under a fallen shelf.', 's'),
+      J('Sex on Wheels', 'Jake Estevez / El Capitán', 'Rancho Coronado', 'A follow-up to the gig Life\'s Work: a car waits in a container-yard garage.'),
+      J('Nitro (Youth Energy)', 'Yaiba', 'Kiroshi Campus', 'An invite to Yaiba\'s motorcycle showroom event, where you can build your own Muramasa bike.'),
+      J('Welcome Home (apartments)', 'El Capitán', 'Northside, Japantown, The Glen, Corpo Plaza', 'After Playing for Time, new apartments go on sale. Buying one starts its job; Houses in Motion lets you restyle them.'),
+    ],
+  },
+  {
+    title: 'Phantom Liberty follow-ups', dlc: true, jobs: [
+      J('Push It to the Limit → Just Another Story', 'El Capitán', 'Dogtown, then citywide', 'Get into a car marked with a blue steering wheel and El Capitán pays you to deliver it. Opens the repeatable car thefts (Baby Let Me Take You is on the flowchart).', 'pl'),
+      J('Dirty Second Hands', 'Mr. Hands', 'Dogtown', 'Only if you left your gear behind in Firestarter: Hands will sell it back for 20,000 eddies.', 'pl m'),
+      J('Go Your Own Way', 'Hasan Demir', 'Dogtown', 'If Hasan walked free in Prototype in the Scraper, visit his new shop for the Ambition pistol.', 'pl m'),
+      J('Addicted to Chaos', 'Leon Rinder', 'Dogtown', 'If you spared Rinder, he sends a code to his garage stash.', 'pl m'),
+      J('Corpo of the Month', 'Alan Noël', 'Dogtown', 'If you used the Corpo option and left Milko alive in Treating Symptoms, NetWatch thanks you.', 'pl m'),
+      J('Money for Nothing', 'Katya Karelina', 'Dogtown', 'If you spared Katya in Spy in the Jungle, she sends you to her hidden stash.', 'pl m'),
+      J('The Show Must Go On', 'Steven Santos', 'Wellsprings', 'If you left the biomonitor at the drop or destroyed it in Spy in the Jungle, Steven asks to meet.', 'pl m'),
+      J('One Way or Another', 'Nele Springer', 'Dogtown', 'If you protected Nele in Roads to Redemption and parted on good terms, she gets in touch.', 'pl m'),
+      J('New Person, Same Old Mistakes', 'Bill Mitchel', 'The Glen', 'If you saved both officers and killed Dodger, Bill opens a food stand and offers a reward.', 'pl m'),
+      J('Moving Heat', 'Ashlay', 'Dogtown', 'After Firestarter, help move a car. The reward is the Quadra Sport R-7 "Charon".', 'pl'),
+      J('This Corrosion', 'Unknown number', 'Kabuki', 'If you crafted with the specs from the Cerberus in Somewhat Damaged, someone wants what you made. NetWatch may come for it later.', 'pl s'),
+      J('Voodoo Treasure', 'Aurore Cassel', 'Dogtown', 'Listen to the whole Cassel conversation in I\'ve Seen That Face Before and grab the extra file when you hack Aurore. It holds a stash code.', 'pl s m'),
+    ],
+  },
+];
+
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export const GIG_LIST = FIXERS.flatMap((f) => f.gigs.map(([title, tier, sub, task, tip = '', flags = '']) => ({
+  id: 'gig-' + slug(title), title, tier, sub, task, tip, fixer: f.id, district: f.district,
+  flags: new Set(`${flags}${f.dlc ? ' pl' : ''}`.split(/\s+/).filter(Boolean)),
+})));
+export const JOB_LIST = SIDE_GROUPS.flatMap((g) => g.jobs.map((j) => ({
+  ...j, id: 'job-' + slug(j.title), group: g.title, flags: new Set(`${j.flags}${g.dlc ? ' pl' : ''}`.split(/\s+/).filter(Boolean)),
+})));

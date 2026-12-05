@@ -5,6 +5,7 @@
 //   - sitemap.xml, llms.txt and llms-full.txt
 import { NODES, BY_ID, ENDINGS, SECRET, ACTS } from '../src/data.js';
 import { WEAPONS } from '../src/weapons.js';
+import { FIXERS, GIG_LIST } from '../src/jobs.js';
 
 export const SITE = 'https://cyberpunk.kriogenx.com';
 const NAME = 'Night City Decision Map';
@@ -42,6 +43,10 @@ export function faq() {
     {
       q: 'What is the point of no return in Cyberpunk 2077?',
       a: `${nocturne.title}. ${nocturne.summary} ${nocturne.tips.join(' ')}`,
+    },
+    {
+      q: 'How many gigs are there in Cyberpunk 2077, and what do fixers give you for finishing them?',
+      a: `There are ${GIG_LIST.length} gigs across Night City and Dogtown. ${FIXERS.map((f) => `${f.district} (${f.fixer}): ${f.gigs.length} gig${f.gigs.length > 1 ? 's' : ''}${f.reward ? `; ${f.reward.note.replace(/^Finish every [^,]+ gig and /, 'finishing them all: ')}` : ''}`).map(sentence).join(' ')}`,
     },
     {
       q: 'Which iconic weapons in Cyberpunk 2077 are missable?',
