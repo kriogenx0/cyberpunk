@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+
+
+  # Builds the production image here, not on the VPS: GitHub Actions pushes it
+  # to GHCR (ghcr.io/kriogenx0/cyberpunk/prod) and Coolify only pulls it.
+  image:
+    name: Production image
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      tag: sha-${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Dockerfile
+          push: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+          tags: |
+            ghcr.io/kriogenx0/cyberpunk/prod:sha-${{ github.sha }}
+            ghcr.io/kriogenx0/cyberpunk/prod:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  # Production is Coolify (coolify.homecloud.one). Its app builds
+  # deploy/Dockerfile.coolify, which only pulls the GHCR image. This job pins
+  # the app's build-time IMAGE_TAG to this commit's image and deploys, only
+  # after every job above passed on main. Needs the COOLIFY_API_TOKEN secret.
+  deploy:
+    name: Deploy to Coolify
+    needs: [test, image]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Pin the image and deploy
+        env:
+          COOLIFY_URL: https://coolify.homecloud.one
+          APP_UUID: dwxpswqr5qyjfd9xm1tt99ok
+          TAG: ${{ needs.image.outputs.tag }}
+          COOLIFY_TOKEN: ${{ secrets.COOLIFY_API_TOKEN || secrets.COOLIFY_TOKEN }}
+        run: |
+          if [ -z "$COOLIFY_TOKEN" ]; then echo "::warning::COOLIFY_API_TOKEN secret is not set; image pushed, deploy skipped"; exit 0; fi
+          api() { curl --fail-with-body -sS -H "Authorization: Bearer $COOLIFY_TOKEN" -H "Content-Type: application/json" "$@"; }
+          api -X PATCH -d "{\"key\":\"IMAGE_TAG\",\"value\":\"$TAG\",\"is_buildtime\":true,\"is_runtime\":false}" "$COOLIFY_URL/api/v1/applications/$APP_UUID/envs"
+          api -X POST "$COOLIFY_URL/api/v1/deploy?uuid=$APP_UUID&force=false"
