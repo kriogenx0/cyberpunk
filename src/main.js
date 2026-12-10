@@ -125,9 +125,10 @@ function loadState() {
       got: new Set(raw.got || []),
       opt: new Set(raw.opt || []),
       jobs: new Set(raw.jobs || []),
+      allJobs: !!raw.allJobs,
     };
   } catch {
-    return { done: new Set(), picks: {}, manual: {}, spoilers: false, pathOnly: false, got: new Set(), opt: new Set(), jobs: new Set() };
+    return { done: new Set(), picks: {}, manual: {}, spoilers: false, pathOnly: false, got: new Set(), opt: new Set(), jobs: new Set(), allJobs: false };
   }
 }
 const state = loadState();
@@ -1028,6 +1029,9 @@ function renderWeapons() {
       ${tags.length ? `<div class="wtags">${tags.join('')}</div>` : ''}
     </article>`;
   });
+  const quiet = [...GIG_LIST.map((g) => [g, 'gig']), ...JOB_LIST.map((j) => [j, 'side'])]
+    .filter(([j, kind]) => isQuiet(j) && jobMatches(j, kind, true)).length;
+  const toggle = `<button class="chip jquiet${state.allJobs ? ' on' : ''}" id="jquiet" style="--c:var(--cyan)" aria-pressed="${state.allJobs}">${state.allJobs ? 'Hide' : 'Show'} ${quiet} job${quiet === 1 ? '' : 's'} without choices</button>`;
   const filters = [['all', 'All'], ['choice', 'Depends on a choice'], ['missable', 'Missable'], ['pl', 'Phantom Liberty'], ['todo', 'Not collected']];
   weaponsEl.innerHTML = `<div class="page">
     <div class="page-head"><h1>Iconics</h1>
@@ -1075,7 +1079,10 @@ const jobsEl = document.getElementById('view-jobs');
 let jFilter = 'all';
 let jQuery = '';
 const JOB_FLAGS = { c: ['Choice', 'jtag-choice'], m: ['Missable', 'jtag-miss'], s: ['Secret', 'jtag-secret'], pl: ['Phantom Liberty', 'jtag-pl'], rogue: ['From Rogue', 'jtag-rogue'] };
-function jobMatches(j, kind) {
+// Jobs without a choice don't change the story, so they stay hidden until you ask for them.
+const isQuiet = (j) => !j.flags.has('c');
+function jobMatches(j, kind, ignoreQuiet = false) {
+  if (!ignoreQuiet && !state.allJobs && isQuiet(j)) return false;
   if (jFilter === 'gigs' && kind !== 'gig') return false;
   if (jFilter === 'side' && kind !== 'side') return false;
   if (['c', 'm', 's', 'pl'].includes(jFilter) && !j.flags.has(jFilter)) return false;
@@ -1121,21 +1128,31 @@ function renderJobs() {
       <ul>${shown.map((j) => jobRow(j, { where: [j.giver, j.where].filter(Boolean).join(' · '), text: j.note })).join('')}</ul>
     </section>`);
   }
+  const quiet = [...GIG_LIST.map((g) => [g, 'gig']), ...JOB_LIST.map((j) => [j, 'side'])]
+    .filter(([j, kind]) => isQuiet(j) && jobMatches(j, kind, true)).length;
+  const toggle = `<button class="chip jquiet${state.allJobs ? ' on' : ''}" id="jquiet" style="--c:var(--cyan)" aria-pressed="${state.allJobs}">${state.allJobs ? 'Hide' : 'Show'} ${quiet} job${quiet === 1 ? '' : 's'} without choices</button>`;
   const filters = [['all', 'All'], ['gigs', 'Gigs'], ['side', 'Side jobs'], ['c', 'Has a choice'], ['m', 'Missable'], ['s', 'Secret'], ['pl', 'Phantom Liberty'], ['todo', 'Not done']];
   jobsEl.innerHTML = `<div class="page">
     <div class="page-head"><h1>Gigs &amp; side jobs</h1>
-      <p>Every fixer gig by district, plus the side and minor jobs that aren't on the flowchart. You have done <strong>${gigDone} of ${gigTotal}</strong> gigs and <strong>${jobDone} of ${JOB_LIST.length}</strong> other jobs. Fixers send the next tier once you finish the current one, and finishing a whole district earns a reward.</p>
+      <p>Every fixer gig by district, plus the side and minor jobs that aren't on the flowchart. Jobs with no choice to make don't change the story, so they are hidden until you show them. You have done <strong>${gigDone} of ${gigTotal}</strong> gigs and <strong>${jobDone} of ${JOB_LIST.length}</strong> other jobs. Fixers send the next tier once you finish the current one, and finishing a whole district earns a reward.</p>
     </div>
     <div class="wbar">
       <input type="search" id="jsearch" placeholder="Search gigs, jobs, fixers or districts" value="${esc(jQuery)}" autocomplete="off" />
       <div class="chips">${filters.map(([k, l]) => `<button class="chip ${jFilter === k ? 'on' : ''}" data-jfilter="${k}" style="--c:var(--pink)" aria-pressed="${jFilter === k}">${l}</button>`).join('')}</div>
+      ${quiet ? toggle : ''}
     </div>
-    <div class="jgrid">${sections.join('') || '<p class="empty">No jobs match.</p>'}</div>
+    <div class="jgrid">${sections.join('') || `<p class="empty-note">No jobs match${quiet && !state.allJobs ? `. ${quiet} job${quiet === 1 ? '' : 's'} without choices ${quiet === 1 ? 'is' : 'are'} hidden` : ''}.</p>`}</div>
   </div>`;
 }
 jobsEl.addEventListener('click', (ev) => {
   const f = ev.target.closest('[data-jfilter]');
-  if (f) { jFilter = f.dataset.jfilter; renderJobs(); }
+  if (f) { jFilter = f.dataset.jfilter; renderJobs(); return; }
+  if (ev.target.closest('#jquiet')) {
+    state.allJobs = !state.allJobs;
+    save();
+    renderJobs();
+    document.getElementById('jquiet')?.focus();
+  }
 });
 jobsEl.addEventListener('change', (ev) => {
   const id = ev.target.dataset.job;

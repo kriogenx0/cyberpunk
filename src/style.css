@@ -620,3 +620,4 @@ main { flex: 1; min-height: 0; position: relative; }
 .jreward.ready { background: rgba(61, 255, 176, 0.08); }
 .jreward.ready strong { color: var(--ok); }
 @media (max-width: 760px) { .jgrid { grid-template-columns: 1fr; } .jrow { padding: 10px 12px; } }
+.jquiet { margin-left: auto; }
