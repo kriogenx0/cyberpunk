@@ -70,6 +70,7 @@ export function guideHtml() {
     <h3 class="gact">${esc(ACTS[act]?.label || act)}</h3>
     ${list.map((n) => `<article class="gchoice">
       <h4>${esc(n.title)}</h4>
+      ${n.also ? `<p>Also covers: ${n.also.map(esc).join(', ')}</p>` : ''}
       ${n.summary ? `<p>${esc(n.summary)}</p>` : ''}
       <p class="gqq">${esc(n.choice.q)}</p>
       <ul>${n.choice.options.map(optionLine).filter(Boolean).map((o) => `<li><strong>${esc(o.title)}:</strong> ${esc(o.text)}</li>`).join('')}</ul>

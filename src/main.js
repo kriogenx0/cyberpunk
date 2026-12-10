@@ -660,6 +660,7 @@ function renderPanel() {
   parts.push(`<button class="panel-close" aria-label="Close">×</button>`);
   parts.push(`<div class="panel-act" style="--c:${act.color}">${esc(act.label)} · ${n.kind === 'option' ? 'Choice' : n.kind === 'ending' ? 'Ending' : n.type === 'side' ? 'Side job' : 'Main job'}${n.secret ? ' · <span class="secret-tag">✦ Secret</span>' : ''}</div>`);
   parts.push(`<h2 class="panel-title">${esc(n.title)}</h2>`);
+  if (n.also) parts.push(`<p class="panel-also">Also covers: ${n.also.map(esc).join(', ')}</p>`);
 
   if (n.kind === 'option') {
     const parent = BY_ID[n.parent];
@@ -752,7 +753,7 @@ let resultIdx = 0;
 function runSearch() {
   const qv = searchEl.value.trim().toLowerCase();
   if (!qv) { resultsEl.hidden = true; return; }
-  const hits = NODES.filter((n) => (n.title + ' ' + (n.summary || '') + ' ' + (n.choice?.q || '')).toLowerCase().includes(qv))
+  const hits = NODES.filter((n) => (n.title + ' ' + (n.also || []).join(' ') + ' ' + (n.summary || '') + ' ' + (n.choice?.q || '')).toLowerCase().includes(qv))
     .sort((a, b) => (b.title.toLowerCase().includes(qv) ? 1 : 0) - (a.title.toLowerCase().includes(qv) ? 1 : 0))
     .slice(0, 8);
   resultIdx = 0;

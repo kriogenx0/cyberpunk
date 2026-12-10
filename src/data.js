@@ -36,7 +36,7 @@ const e = (id, title, extra = {}) => ({ id, title, act: 'ending', kind: 'ending'
 
 export const NODES = [
   // ═════════════ PROLOGUE ═════════════
-  q('lifepath', 'Choose a Lifepath', 'prologue', {
+  q('lifepath', 'Choose a Lifepath', 'prologue', { also: ['The Nomad', 'The Streetkid', 'The Corpo-Rat'],
     summary: 'Your origin decides the first hour of the game and adds special dialogue options for the rest of it. It never locks you out of an ending.',
     tips: ['Lifepath options appear tagged in conversations and can open alternate solutions.', 'Corpo V gets an extra way through The Pickup.'],
     choice: { q: 'Where does V come from?', options: ['lp_nomad', 'lp_street', 'lp_corpo'] },
@@ -45,7 +45,7 @@ export const NODES = [
   o('lp_street', 'Streetkid', 'lifepath', 'prologue', { pick: 'Pick Streetkid on the character creation screen.', summary: 'Start in a Heywood bar, owing money to a fixer.' }),
   o('lp_corpo', 'Corpo', 'lifepath', 'prologue', { pick: 'Pick Corpo on the character creation screen.', summary: 'Start as an Arasaka counter-intelligence agent, until it all falls apart.' }),
 
-  q('rescue', 'The Rescue', 'prologue', { summary: 'Jackie and V pull a kidnapped client out of a Scav den. Tutorial job.' }),
+  q('rescue', 'The Rescue', 'prologue', { also: ['Practice Makes Perfect', 'The Ripperdoc', 'The Ride'], summary: 'Jackie and V pull a kidnapped client out of a Scav den. Tutorial job.' }),
   q('pickup', 'The Pickup', 'prologue', {
     summary: 'Buy a Militech combat bot from Maelstrom. A Militech agent, Meredith Stout, offers you a credchip to pay with, but it carries hidden malware.',
     tips: ['Meeting Stout is optional; you can still pay with your own money afterwards.', 'Brick, Maelstrom\'s old boss, is locked up on site and can be freed if things go loud or Militech raids the plant.'],
@@ -66,7 +66,7 @@ export const NODES = [
   q('information', 'The Information', 'prologue', { summary: 'Evelyn Parker shows you a braindance of the target: the Relic, Arasaka\'s prototype chip, at Konpeki Plaza.' }),
 
   // ═════════════ ACT 1 ═════════════
-  q('heist', 'The Heist', 'act1', {
+  q('heist', 'The Heist', 'act1', { also: ['Love Like Fire'],
     summary: 'The Konpeki Plaza job goes wrong. Yorinobu kills his father, Jackie is fatally wounded, and the Relic ends up in V\'s head.',
     tips: ['Jackie always dies; the choice is what happens to him afterwards.', 'This ends Act 1 and opens the whole city. Wrap up Watson first if you like.'],
     choice: { q: 'Where does Delamain take Jackie?', options: ['jk_family', 'jk_vik'] },
@@ -98,7 +98,7 @@ export const NODES = [
     pick: 'Push the interrogation until he turns hostile, then win the fight.',
     summary: 'You read what you need off his computer.',
   }),
-  q('space', 'The Space in Between → Disasterpiece', 'act2', {
+  q('space', 'The Space in Between → Disasterpiece', 'act2', { also: ['Double Life'],
     summary: 'Find Evelyn at Fingers\', then dive Evelyn\'s braindance with Judy to find the Voodoo Boys connection.',
   }),
   q('mapt', 'M\'ap Tann Pèlen', 'act2', { summary: 'Earn an audience with Placide and the Voodoo Boys in Pacifica.' }),
@@ -114,7 +114,7 @@ export const NODES = [
     pick: 'Agree to Bryce\'s deal and disable the netrunners\' protection.',
     summary: 'Help Netwatch ambush the Voodoo Boys.',
   }),
-  q('transmission', 'Transmission', 'act2', { summary: 'Through cyberspace, V reaches Alt Cunningham, who explains what the Relic is doing to them.' }),
+  q('transmission', 'Transmission', 'act2', { also: ['Never Fade Away'], summary: 'Through cyberspace, V reaches Alt Cunningham, who explains what the Relic is doing to them.' }),
 
   q('street', 'Down on the Street → Gimme Danger', 'act2', { summary: 'Work with Goro Takemura and gather intel for a shot at Hanako Arasaka during the parade.' }),
   q('parade', 'Play It Safe', 'act2', {
@@ -165,7 +165,7 @@ export const NODES = [
   s('venus', 'Venus in Furs', { summary: 'Meredith Stout invites V to a private meeting.', tips: ['Only if Stout waited for you at the factory gate in The Pickup.'] }),
   s('heroes', 'Heroes', { summary: 'Say goodbye to Jackie. Where the farewell happens depends on where his body went.' }),
 
-  s('chippin', 'Chippin\' In', {
+  s('chippin', 'Chippin\' In', { also: ['A Cool Metal Fire'],
     summary: 'Let Johnny drive V\'s body for a night, track down his old Porsche and confront Grayson. Ends with a long talk with Johnny at an oil field.',
     tips: ['This talk decides both the Rogue route and the secret ending.', 'The three answers that count all come near the end of the conversation.'],
     choice: { q: 'Do you give Johnny a second chance?', options: ['ch_yes', 'ch_no'] },
@@ -265,7 +265,7 @@ export const NODES = [
   o('sn_take', 'Accept the bribe', 'sinner', 'side', { pick: 'Take Rachel\'s money (Corpo V can ask for more).', summary: 'You get paid.' }),
   o('sn_refuse', 'Refuse the bribe', 'sinner', 'side', { pick: 'Turn Rachel\'s money down.', summary: 'You keep your hands clean.' }),
 
-  s('beast', 'The Beast in Me', {
+  s('beast', 'The Beast in Me', { also: ['The Big Race'],
     summary: 'Race with Claire, the Afterlife bartender, then confront Sampson, the man she blames for her husband\'s death.',
     choice: { q: 'What do you do about Sampson?', options: ['cl_kill', 'cl_stop'] },
   }),
@@ -476,9 +476,9 @@ export const NODES = [
   }),
 
   // ═════════════ PHANTOM LIBERTY ═════════════
-  p('pl_dog', 'Dog Eat Dog', { summary: 'Songbird pulls V into Dogtown to save the NUSA President from a crashed plane.', tips: ['Needs the Phantom Liberty expansion. Starts in Act 2.', 'To keep The Tower available, finish it before the rooftop.'] }),
-  p('pl_mid', 'Hole in the Sky → Lucretia My Reflection', { summary: 'Hide the President, meet Solomon Reed and get into Kurt Hansen\'s gala.' }),
-  p('pl_mid2', 'Get It Together → I\'ve Seen That Face Before', { summary: 'Recruit Alex, gather intel on Hansen and take the Cassel twins\' identities.' }),
+  p('pl_dog', 'Dog Eat Dog', { also: ['Phantom Liberty'], summary: 'Songbird pulls V into Dogtown to save the NUSA President from a crashed plane.', tips: ['Needs the Phantom Liberty expansion. Starts in Act 2.', 'To keep The Tower available, finish it before the rooftop.'] }),
+  p('pl_mid', 'Hole in the Sky → Lucretia My Reflection', { also: ['Spider and the Fly'], summary: 'Hide the President, meet Solomon Reed and get into Kurt Hansen\'s gala.' }),
+  p('pl_mid2', 'Get It Together → I\'ve Seen That Face Before', { also: ['The Damned', 'You Know My Name', 'Birds with Broken Wings'], summary: 'Recruit Alex, gather intel on Hansen and take the Cassel twins\' identities.' }),
   p('firestarter', 'Firestarter', {
     summary: 'Inside Hansen\'s stadium the truth about Songbird comes out. Reed and Songbird each promise V a cure, and you can only keep faith with one.',
     choice: { q: 'Who do you betray?', options: ['fs_reed', 'fs_song'] },
@@ -491,7 +491,7 @@ export const NODES = [
     pick: 'Let Reed\'s plan play out and stop Songbird from escaping.',
     summary: 'Songbird is captured by MaxTac; Alex dies.',
   }),
-  p('killing', 'The Killing Moon', {
+  p('killing', 'The Killing Moon', { also: ['Unfinished Sympathy', 'From Her to Eternity', 'Through Pain to Heaven'],
     summary: 'Get Songbird to the shuttle at the spaceport. Reed catches up with you at the very end.',
     choice: { q: 'What happens at the shuttle?', options: ['km_reed', 'km_moon'] },
   }),
@@ -545,17 +545,17 @@ export const NODES = [
   o('wm_sign', 'Sign the contract', 'mind', 'act3', { pick: 'Sign: become an engram in Mikoshi and wait for a new body.', summary: 'V\'s mind is stored by Arasaka.' }),
   o('wm_earth', 'Go back to Earth', 'mind', 'act3', { pick: 'Refuse to sign and return to Earth.', summary: 'V goes home with months to live.' }),
 
-  q('panamroute', 'We Gotta Live Together → Belly of the Beast', 'act3', { summary: 'Rally the Aldecaldos, break into Arasaka Tower, and face Adam Smasher.' }),
+  q('panamroute', 'We Gotta Live Together → Belly of the Beast', 'act3', { also: ['Forward to Death'], summary: 'Rally the Aldecaldos, break into Arasaka Tower, and face Adam Smasher.' }),
   q('rogueroute', 'For Whom the Bell Tolls → Knockin\' on Heaven\'s Door', 'act3', { summary: 'Johnny and Rogue raid Arasaka Tower with Weyland and the Afterlife crew.' }),
   q('reaper', '(Don\'t Fear) The Reaper', 'act3', { summary: 'A suicide run: V and Johnny alone against the whole tower.' }),
 
-  q('mikoshi_p', 'Mikoshi (Panam route)', 'act3', {
+  q('mikoshi_p', 'Mikoshi (Panam route)', 'act3', { also: ['Changes'],
     summary: 'Inside Mikoshi, Alt asks who keeps the body.',
     choice: { q: 'Who goes back to the body?', options: ['mp_v', 'mp_j'] },
   }),
   o('mp_v', 'V returns', 'mikoshi_p', 'act3', { pick: 'Choose to return to your own body as V.', summary: 'V takes their life back, for now.' }),
   o('mp_j', 'Johnny keeps it', 'mikoshi_p', 'act3', { pick: 'Let Johnny have the body and go with Alt.', summary: 'V crosses the Blackwall.' }),
-  q('mikoshi_r', 'Mikoshi (Rogue or secret route)', 'act3', {
+  q('mikoshi_r', 'Mikoshi (Rogue or secret route)', 'act3', { also: ['Changes'],
     summary: 'Inside Mikoshi, Alt asks who keeps the body.',
     choice: { q: 'Who goes back to the body?', options: ['mr_v', 'mr_j'] },
   }),
@@ -565,9 +565,9 @@ export const NODES = [
 
   // ═════════════ ENDINGS ═════════════
   e('end_devil', 'The Devil', { summary: 'Arasaka route. On the orbital station V decides between becoming an engram and going home to die.', tips: ['Takemura only appears if you saved him in Search and Destroy.'] }),
-  e('end_star', 'The Star', { summary: 'V leaves Night City with Panam and the Aldecaldos to search for a cure on the road.', tips: ['If you romanced Panam or Judy, they come with you.'] }),
-  e('end_sun', 'The Sun', { summary: 'V becomes a legend of the Afterlife and takes a job on an orbital casino.', tips: ['On the secret route, Rogue is still alive to see it.'] }),
-  e('end_temperance', 'Temperance', { summary: 'Johnny keeps the body and starts over somewhere new. V goes beyond the Blackwall with Alt.' }),
+  e('end_star', 'The Star', { also: ['All Along the Watchtower'], summary: 'V leaves Night City with Panam and the Aldecaldos to search for a cure on the road.', tips: ['If you romanced Panam or Judy, they come with you.'] }),
+  e('end_sun', 'The Sun', { also: ['Path of Glory'], summary: 'V becomes a legend of the Afterlife and takes a job on an orbital casino.', tips: ['On the secret route, Rogue is still alive to see it.'] }),
+  e('end_temperance', 'Temperance', { also: ['New Dawn Fades'], summary: 'Johnny keeps the body and starts over somewhere new. V goes beyond the Blackwall with Alt.' }),
   e('end_tower', 'The Tower', { summary: 'Phantom Liberty. The Relic is removed. V lives, but can no longer run cyberware, and has to start an ordinary life.' }),
   e('end_rest', 'Path of Least Resistance', { summary: 'V ends their own story on the rooftop. Friends leave messages over the credits.' }),
 ];
